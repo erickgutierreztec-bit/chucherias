@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nombre": "Blusa Floral Vibrante",
+    "precio": 28000,
+    "categoria": "mujer",
+    "foto": "",
+    "badge": "Nuevo"
+  },
+  {
+    "id": 2,
+    "nombre": "Vestido Colorblock",
+    "precio": 52000,
+    "categoria": "mujer",
+    "foto": "",
+    "badge": "oferta"
+  },
+  {
+    "id": 3,
+    "nombre": "Camisa Tropical",
+    "precio": 35000,
+    "categoria": "hombre",
+    "foto": "",
+    "badge": "Nuevo"
+  }
+]

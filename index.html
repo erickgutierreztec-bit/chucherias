@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHUCHERÍAS - Moda y Accesorios</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--pink:#FF2D9B;--orange:#FF6B2D;--yellow:#FFD600;--purple:#7C3AED;--mint:#00E5A0;--blue:#00B4FF;}
+  body{font-family:'Poppins',sans-serif;background:#fff;overflow-x:hidden;}
+
+  /* ANNOUNCE */
+  .announce{background:linear-gradient(90deg,#FF00AA,#FF6B00,#FFE600,#00E5A0,#7C00FF,#FF00AA);
+    background-size:300% 100%;animation:gradMove 4s linear infinite;
+    color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:600;letter-spacing:1px;}
+  @keyframes gradMove{0%{background-position:0%}100%{background-position:300%}}
+
+  /* NAV */
+  nav{background:#fff;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 2px 20px rgba(0,0,0,.08);position:sticky;top:0;z-index:100;}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:36px;
+    background:linear-gradient(135deg,#FF00AA,#FF6B00,#7C3AED);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2px;}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{text-decoration:none;color:#333;font-weight:600;font-size:14px;transition:.3s;position:relative;}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+    background:linear-gradient(90deg,#FF00AA,#FF6B00);transition:.3s;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a:hover{color:#FF00AA;}
+  .cart-btn{background:linear-gradient(135deg,#FF00AA,#7C3AED);color:#fff;
+    border:none;padding:10px 20px;border-radius:50px;cursor:pointer;font-weight:700;
+    font-size:14px;transition:.3s;display:flex;align-items:center;gap:8px;}
+  .cart-btn:hover{transform:scale(1.05);box-shadow:0 4px 20px rgba(255,0,170,.4);}
+  .cart-count{background:#FFD600;color:#333;border-radius:50%;width:20px;height:20px;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;}
+
+  /* BANNER HERO */
+  .hero{width:100%;background:#111;position:relative;overflow:hidden;min-height:420px;
+    display:flex;align-items:center;justify-content:center;}
+  .bg-glow{position:absolute;inset:0;background:
+    radial-gradient(ellipse 60% 80% at 10% 50%,#FF00AA33,transparent),
+    radial-gradient(ellipse 50% 70% at 90% 30%,#FF6B0033,transparent),
+    radial-gradient(ellipse 40% 60% at 50% 90%,#7C00FF22,transparent),
+    radial-gradient(ellipse 40% 50% at 70% 10%,#00E5A022,transparent);
+    animation:bgpulse 6s ease-in-out infinite alternate;}
+  @keyframes bgpulse{0%{opacity:.6}100%{opacity:1}}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:floatB 8s ease-in-out infinite;}
+  .b1{width:320px;height:320px;background:#FF00AA;top:-80px;left:-60px;}
+  .b2{width:260px;height:260px;background:#FF6B00;top:80px;right:-60px;animation-delay:2s;}
+  .b3{width:200px;height:200px;background:#FFE600;bottom:-50px;left:35%;animation-delay:4s;}
+  .b4{width:180px;height:180px;background:#00E5A0;top:-30px;right:30%;animation-delay:1s;}
+  .b5{width:160px;height:160px;background:#7C00FF;bottom:20px;right:18%;animation-delay:3s;}
+  @keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+  .spark{position:absolute;width:7px;height:7px;border-radius:50%;animation:sparkle 3s ease-in-out infinite;}
+  @keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.8)}}
+  .ico{position:absolute;font-size:30px;animation:floatI 5s ease-in-out infinite;opacity:.45;}
+  @keyframes floatI{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-16px) rotate(10deg)}}
+  .hero-content{position:relative;z-index:10;text-align:center;padding:40px 20px;}
+  .hero-tag{background:linear-gradient(90deg,#FF00AA,#FF6B00);color:#fff;font-size:12px;
+    font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:5px 20px;
+    border-radius:50px;display:inline-block;margin-bottom:18px;}
+  .hero-logo{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,10vw,110px);line-height:1;
+    letter-spacing:4px;background:linear-gradient(90deg,#FF00AA,#FF6B00,#FFE600,#00E5A0,#7C00FF,#FF00AA);
+    background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    animation:logoshine 4s linear infinite;}
+  @keyframes logoshine{0%{background-position:0%}100%{background-position:300%}}
+  .hero-sub{font-size:clamp(13px,2vw,17px);color:rgba(255,255,255,.9);font-weight:700;
+    letter-spacing:2px;text-transform:uppercase;margin-top:8px;}
+  .hero-sub span{color:#FFE600;}
+  .pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;}
+  .pill{padding:7px 18px;border-radius:50px;font-size:13px;font-weight:700;color:#fff;
+    border:1.5px solid rgba(255,255,255,.25);animation:pilljiggle 4s ease-in-out infinite;}
+  @keyframes pilljiggle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .hero-cta{margin-top:26px;}
+  .hero-cta a{background:linear-gradient(135deg,#FF00AA,#FF6B00);color:#fff;border:none;
+    padding:13px 36px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;
+    letter-spacing:1px;text-decoration:none;display:inline-block;
+    box-shadow:0 0 30px #FF00AA66;transition:.3s;}
+  .hero-cta a:hover{transform:scale(1.06);}
+  .hstripe{position:absolute;bottom:0;left:0;right:0;height:5px;
+    background:linear-gradient(90deg,#FF00AA,#FF6B00,#FFE600,#00E5A0,#7C00FF,#FF00AA);
+    background-size:300% 100%;animation:gradMove 3s linear infinite;}
+
+  /* SECTIONS */
+  .section{padding:60px 40px;}
+  .section-title{text-align:center;margin-bottom:40px;}
+  .section-title h2{font-family:'Bebas Neue',sans-serif;font-size:48px;color:#1a0030;}
+  .section-title h2 span{background:linear-gradient(90deg,#FF00AA,#FF6B00);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .section-title p{color:#666;font-size:15px;margin-top:8px;}
+
+  /* CATEGORIAS */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+  .cat-card{border-radius:20px;overflow:hidden;cursor:pointer;position:relative;height:220px;
+    display:flex;align-items:flex-end;transition:.3s;}
+  .cat-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,.2);}
+  .cat-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:70px;}
+  .cat-info{position:relative;z-index:2;width:100%;padding:16px;
+    background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;}
+  .cat-info h3{font-weight:700;font-size:18px;}
+  .cat-info p{font-size:12px;opacity:.8;}
+  .c1{background:linear-gradient(135deg,#FF2D9B,#7C3AED);}
+  .c2{background:linear-gradient(135deg,#00B4FF,#7C3AED);}
+  .c3{background:linear-gradient(135deg,#FFD600,#FF6B2D);}
+  .c4{background:linear-gradient(135deg,#00E5A0,#00B4FF);}
+
+  /* PRODUCTOS */
+  .products-section{background:linear-gradient(180deg,#fff 0%,#FFF0F8 100%);padding:60px 40px;}
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;}
+  .prod-card{background:#fff;border-radius:20px;overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,.06);transition:.3s;cursor:pointer;}
+  .prod-card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(255,0,170,.2);}
+  .prod-img{height:260px;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;background:#f8f0ff;}
+  .prod-img img{width:100%;height:100%;object-fit:cover;}
+  .prod-img .emoji-placeholder{font-size:80px;}
+  .prod-badge{position:absolute;top:12px;left:12px;
+    background:linear-gradient(135deg,#FF00AA,#FF6B00);
+    color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;}
+  .prod-badge.oferta{background:linear-gradient(135deg,#00E5A0,#00B4FF);}
+  .prod-info{padding:16px;}
+  .prod-cat{font-size:11px;font-weight:600;color:#7C3AED;text-transform:uppercase;letter-spacing:1px;}
+  .prod-name{font-weight:700;font-size:16px;color:#1a0030;margin:4px 0;}
+  .prod-price{font-size:20px;font-weight:900;background:linear-gradient(90deg,#FF00AA,#FF6B00);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:8px;}
+  .add-btn{width:100%;margin-top:12px;background:linear-gradient(135deg,#FF00AA,#7C3AED);
+    color:#fff;border:none;padding:11px;border-radius:50px;font-weight:700;
+    font-size:14px;cursor:pointer;transition:.3s;}
+  .add-btn:hover{opacity:.9;transform:scale(1.02);}
+
+  /* LOADING */
+  .loading{text-align:center;padding:60px;color:#999;font-size:16px;}
+  .loading span{font-size:48px;display:block;margin-bottom:16px;animation:spin 1s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* EMPTY */
+  .empty{text-align:center;padding:60px;color:#999;}
+  .empty span{font-size:60px;display:block;margin-bottom:16px;}
+
+  /* FILTROS */
+  .filtros{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px;}
+  .filtro-btn{padding:8px 22px;border-radius:50px;border:2px solid #e0d0f0;background:#fff;
+    font-weight:600;font-size:13px;cursor:pointer;transition:.3s;color:#555;}
+  .filtro-btn:hover,.filtro-btn.active{background:linear-gradient(135deg,#FF00AA,#7C3AED);
+    color:#fff;border-color:transparent;}
+
+  /* PROMO */
+  .promo{background:linear-gradient(135deg,#1a0030,#3d0066);padding:60px 40px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:30px;}
+  .promo h2{font-family:'Bebas Neue',sans-serif;font-size:56px;color:#fff;line-height:1.1;}
+  .promo h2 span{color:#FFE600;}
+  .promo p{color:rgba(255,255,255,.7);font-size:16px;margin-top:10px;}
+  .promo-emojis{font-size:80px;display:flex;gap:10px;animation:bounce 2s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+  .btn-primary{background:linear-gradient(135deg,#FF00AA,#FF6B00);color:#fff;border:none;
+    padding:14px 36px;border-radius:50px;font-weight:700;font-size:16px;cursor:pointer;
+    transition:.3s;text-decoration:none;display:inline-block;margin-top:20px;}
+  .btn-primary:hover{transform:translateY(-3px);}
+
+  /* CART */
+  .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;opacity:0;pointer-events:none;transition:.3s;}
+  .cart-overlay.open{opacity:1;pointer-events:all;}
+  .cart-panel{position:fixed;right:-420px;top:0;width:400px;height:100vh;background:#fff;
+    z-index:201;transition:.4s cubic-bezier(.4,0,.2,1);padding:30px;overflow-y:auto;
+    box-shadow:-10px 0 40px rgba(0,0,0,.15);}
+  .cart-panel.open{right:0;}
+  .cart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+  .cart-header h2{font-family:'Bebas Neue',sans-serif;font-size:32px;
+    background:linear-gradient(90deg,#FF00AA,#7C3AED);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .close-cart{background:none;border:none;font-size:24px;cursor:pointer;color:#666;}
+  .cart-empty{text-align:center;padding:40px 0;color:#999;}
+  .cart-empty .e{font-size:60px;display:block;margin-bottom:16px;}
+  .cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #f0f0f0;align-items:center;}
+  .ci-img{width:60px;height:60px;border-radius:12px;background:#FFF0F8;
+    display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;}
+  .ci-img img{width:100%;height:100%;object-fit:cover;border-radius:12px;}
+  .ci-info{flex:1;}
+  .ci-info h4{font-weight:700;font-size:14px;color:#1a0030;}
+  .ci-info p{font-size:12px;color:#999;}
+  .ci-price{font-weight:900;color:#FF00AA;}
+  .rm-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:18px;transition:.2s;}
+  .rm-btn:hover{color:#FF00AA;}
+  .cart-footer{margin-top:20px;}
+  .cart-total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;
+    padding:16px 0;border-top:2px solid #f0f0f0;color:#1a0030;}
+  .checkout-btn{width:100%;background:linear-gradient(135deg,#FF00AA,#7C3AED);color:#fff;
+    border:none;padding:16px;border-radius:50px;font-weight:700;font-size:16px;cursor:pointer;transition:.3s;}
+  .checkout-btn:hover{opacity:.9;}
+
+  /* FOOTER */
+  footer{background:#1a0030;color:#fff;padding:50px 40px 30px;}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px;}
+  .f-logo{font-family:'Bebas Neue',sans-serif;font-size:42px;
+    background:linear-gradient(135deg,#FF00AA,#FF6B00,#7C3AED);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .footer-col h4{font-weight:700;margin-bottom:16px;color:#FFE600;}
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{margin-bottom:10px;}
+  .footer-col ul li a{color:rgba(255,255,255,.6);text-decoration:none;font-size:14px;transition:.2s;}
+  .footer-col ul li a:hover{color:#FF00AA;}
+  .social-links{display:flex;gap:12px;margin-top:16px;}
+  .soc{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:18px;text-decoration:none;transition:.3s;}
+  .soc:hover{transform:scale(1.15);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;
+    text-align:center;color:rgba(255,255,255,.4);font-size:13px;}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:linear-gradient(135deg,#00E5A0,#00B4FF);color:#fff;padding:14px 28px;
+    border-radius:50px;font-weight:700;font-size:14px;z-index:300;
+    transition:.4s cubic-bezier(.4,0,.2,1);box-shadow:0 8px 30px rgba(0,0,0,.2);}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+
+  @media(max-width:600px){
+    nav{padding:12px 16px;}
+    .nav-links{display:none;}
+    .section,.products-section{padding:40px 16px;}
+    .promo{padding:40px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce">🎉 ENVÍO GRATIS en compras mayores a $50.000 &nbsp;|&nbsp; ¡Nuevos estilos cada semana! 🔥 &nbsp;|&nbsp; ROPA PARA TODOS 💃🕺</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">CHUCHERÍAS</div>
+  <ul class="nav-links">
+    <li><a href="#categorias">Mujer</a></li>
+    <li><a href="#categorias">Hombre</a></li>
+    <li><a href="#categorias">Accesorios</a></li>
+    <li><a href="#productos">Ofertas 🔥</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Carrito <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- BANNER HERO -->
+<section class="hero">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0035,#2d0060,#1a0035);"></div>
+  <div class="bg-glow"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="blob b4"></div><div class="blob b5"></div>
+  <div class="spark" style="background:#FFE600;top:15%;left:8%;"></div>
+  <div class="spark" style="background:#FF00AA;top:70%;left:15%;animation-delay:.5s"></div>
+  <div class="spark" style="background:#00E5A0;top:20%;left:85%;animation-delay:1s"></div>
+  <div class="spark" style="background:#FF6B00;top:80%;left:80%;animation-delay:1.5s"></div>
+  <div class="spark" style="background:#FFE600;top:85%;left:45%;animation-delay:2.5s"></div>
+  <div class="ico" style="top:8%;left:3%">🛍️</div>
+  <div class="ico" style="top:75%;left:6%;animation-delay:1s">✨</div>
+  <div class="ico" style="top:5%;right:5%;animation-delay:2s">👗</div>
+  <div class="ico" style="top:75%;right:4%;animation-delay:.5s">💥</div>
+  <div class="ico" style="top:45%;left:2%;animation-delay:1.5s">🎀</div>
+  <div class="ico" style="top:45%;right:3%;animation-delay:2.5s">🌈</div>
+  <div class="hero-content">
+    <div class="hero-tag">🌟 Moda · Accesorios · Variedades</div>
+    <div class="hero-logo">CHUCHERÍAS</div>
+    <div class="hero-sub">Todo lo que amas · <span>¡A precios que enamoran!</span></div>
+    <div class="pills">
+      <div class="pill" style="background:rgba(255,0,170,.4);animation-delay:0s">👗 Ropa Mujer</div>
+      <div class="pill" style="background:rgba(255,107,0,.4);animation-delay:.3s">👕 Ropa Hombre</div>
+      <div class="pill" style="background:rgba(255,230,0,.3);color:#FFE600;border-color:#FFE600aa;animation-delay:.6s">⚡ Precios Increíbles</div>
+      <div class="pill" style="background:rgba(0,229,160,.3);color:#00E5A0;border-color:#00E5A0aa;animation-delay:.9s">🌿 Accesorios</div>
+      <div class="pill" style="background:rgba(124,0,255,.4);animation-delay:1.2s">💜 Variedades</div>
+    </div>
+    <div class="hero-cta"><a href="#productos">🛒 ¡Explora la Tienda!</a></div>
+  </div>
+  <div class="hstripe"></div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="section" id="categorias">
+  <div class="section-title">
+    <h2>Descubre <span>Nuestros Estilos</span></h2>
+    <p>Algo para todos los gustos y bolsillos 🌈</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card c1" onclick="filtrar('mujer')">
+      <div class="cat-bg">👗</div>
+      <div class="cat-info"><h3>Mujer</h3><p>Blusas, vestidos, faldas y más</p></div>
+    </div>
+    <div class="cat-card c2" onclick="filtrar('hombre')">
+      <div class="cat-bg">👕</div>
+      <div class="cat-info"><h3>Hombre</h3><p>Camisas, pantalones y accesorios</p></div>
+    </div>
+    <div class="cat-card c3" onclick="filtrar('accesorios')">
+      <div class="cat-bg">👜</div>
+      <div class="cat-info"><h3>Accesorios</h3><p>Bolsos, gorras, cinturones y más</p></div>
+    </div>
+    <div class="cat-card c4" onclick="filtrar('oferta')">
+      <div class="cat-bg">🏷️</div>
+      <div class="cat-info"><h3>Ofertas</h3><p>¡Todo bajo precios increíbles!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="products-section" id="productos">
+  <div class="section-title">
+    <h2>Productos <span>Destacados</span></h2>
+    <p>Los favoritos de nuestras clientas y clientes 💖</p>
+  </div>
+  <div class="filtros">
+    <button class="filtro-btn active" onclick="filtrar('todos',this)">🌈 Todos</button>
+    <button class="filtro-btn" onclick="filtrar('mujer',this)">👗 Mujer</button>
+    <button class="filtro-btn" onclick="filtrar('hombre',this)">👕 Hombre</button>
+    <button class="filtro-btn" onclick="filtrar('accesorios',this)">👜 Accesorios</button>
+    <button class="filtro-btn" onclick="filtrar('oferta',this)">🔥 Ofertas</button>
+  </div>
+  <div class="prod-grid" id="prodGrid">
+    <div class="loading"><span>🔄</span>Cargando productos...</div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+  <div>
+    <h2>TODO TIENE<br><span>PRECIO CHUCHERÍA</span> 🎊</h2>
+    <p>Moda sin gastar una fortuna. ¡Así somos en CHUCHERÍAS!</p>
+    <a href="#productos" class="btn-primary">Ver Todo 👀</a>
+  </div>
+  <div class="promo-emojis">🎀🛍️💃</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">CHUCHERÍAS</div>
+      <p style="color:rgba(255,255,255,.6);font-size:14px;margin-top:10px;line-height:1.6">
+        Moda colorida y económica para hombres y mujeres. ¡Encuentra tu estilo aquí!
+      </p>
+      <div class="social-links">
+        <a class="soc" style="background:linear-gradient(135deg,#FF00AA,#FF6B00)" href="#">📸</a>
+        <a class="soc" style="background:#00B4FF" href="#">👍</a>
+        <a class="soc" style="background:#1a0030;border:1px solid rgba(255,255,255,.2)" href="#">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Tienda</h4>
+      <ul>
+        <li><a href="#">Mujer</a></li>
+        <li><a href="#">Hombre</a></li>
+        <li><a href="#">Accesorios</a></li>
+        <li><a href="#">Ofertas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#">Cómo comprar</a></li>
+        <li><a href="#">Envíos</a></li>
+        <li><a href="#">Devoluciones</a></li>
+        <li><a href="#">Contáctanos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">📱 WhatsApp</a></li>
+        <li><a href="#">📧 info@chucherias.com</a></li>
+        <li><a href="#">📍 Colombia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CHUCHERÍAS — Hecho con 💖 para ti</div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Mi Carrito 🛒</h2>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">$0</span></div>
+    <button class="checkout-btn">💳 Pagar Ahora</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let todosLosProductos = [];
+  let cart = [];
+  const EMOJI_MAP = {mujer:'👗',hombre:'👕',accesorios:'👜',oferta:'🏷️'};
+  const COLOR_MAP = {
+    mujer:'linear-gradient(135deg,#FFD6E7,#FF9DC6)',
+    hombre:'linear-gradient(135deg,#D6F0FF,#9BD8FF)',
+    accesorios:'linear-gradient(135deg,#FFFBD6,#FFE89B)',
+    oferta:'linear-gradient(135deg,#D6FFE7,#9BFFCA)'
+  };
+
+  function fmt(n){return '$'+Number(n).toLocaleString('es-CO');}
+
+  // ── Cargar productos desde el servidor ──
+  async function cargarProductos(){
+    try {
+      const res = await fetch('/api/productos');
+      todosLosProductos = await res.json();
+      renderProductos(todosLosProductos);
+    } catch(e) {
+      // Si no hay servidor corriendo, muestra productos de ejemplo
+      todosLosProductos = [
+        {id:1,nombre:"Blusa Floral",precio:28000,categoria:"mujer",foto:"",badge:"Nuevo"},
+        {id:2,nombre:"Vestido Colorblock",precio:52000,categoria:"mujer",foto:"",badge:"oferta"},
+        {id:3,nombre:"Camisa Tropical",precio:35000,categoria:"hombre",foto:"",badge:"Nuevo"},
+      ];
+      renderProductos(todosLosProductos);
+    }
+  }
+
+  function renderProductos(lista){
+    const g = document.getElementById('prodGrid');
+    if(!lista.length){
+      g.innerHTML = `<div class="empty"><span>🛍️</span><p>No hay productos en esta categoría aún.<br>¡Pronto habrá novedades!</p></div>`;
+      return;
+    }
+    g.innerHTML = lista.map(p => {
+      const foto = p.foto
+        ? `<img src="data:image/jpeg;base64,${p.foto}" alt="${p.nombre}">`
+        : `<div class="emoji-placeholder" style="background:${COLOR_MAP[p.categoria]||'#f8f0ff'};width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:80px">${EMOJI_MAP[p.categoria]||'🛍️'}</div>`;
+      const badgeClass = p.badge==='oferta'?'oferta':'';
+      const badgeText = p.badge==='oferta'?'OFERTA':p.badge||'Nuevo';
+      return `
+        <div class="prod-card">
+          <div class="prod-img">
+            ${foto}
+            <span class="prod-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="prod-info">
+            <div class="prod-cat">${p.categoria}</div>
+            <div class="prod-name">${p.nombre}</div>
+            <div class="prod-price">${fmt(p.precio)}</div>
+            <button class="add-btn" onclick="addCart(${p.id})">🛒 Agregar al carrito</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function filtrar(cat, btn){
+    document.querySelectorAll('.filtro-btn').forEach(b=>b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+    const lista = cat==='todos' ? todosLosProductos
+      : cat==='oferta' ? todosLosProductos.filter(p=>p.badge==='oferta'||p.categoria==='oferta')
+      : todosLosProductos.filter(p=>p.categoria===cat);
+    renderProductos(lista);
+    document.getElementById('productos').scrollIntoView({behavior:'smooth'});
+  }
+
+  // ── Carrito ──
+  function addCart(id){
+    const p = todosLosProductos.find(x=>x.id===id);
+    const ex = cart.find(x=>x.id===id);
+    ex ? ex.qty++ : cart.push({...p, qty:1});
+    updateCart();
+    showToast(`✅ ${p.nombre} agregado al carrito!`);
+  }
+
+  function removeCart(id){
+    cart = cart.filter(x=>x.id!==id);
+    updateCart();
+  }
+
+  function updateCart(){
+    const count = cart.reduce((a,x)=>a+x.qty,0);
+    document.getElementById('cartCount').textContent = count;
+    const total = cart.reduce((a,x)=>a+x.precio*x.qty,0);
+    document.getElementById('cartTotal').textContent = fmt(total);
+    const el = document.getElementById('cartItems');
+    const foot = document.getElementById('cartFooter');
+    if(!cart.length){
+      el.innerHTML = `<div class="cart-empty"><span class="e">🛒</span><p>Tu carrito está vacío</p><p style="font-size:13px;margin-top:8px">¡Agrega algo colorido!</p></div>`;
+      foot.style.display='none';
+    } else {
+      el.innerHTML = cart.map(x=>{
+        const imgHtml = x.foto
+          ? `<img src="data:image/jpeg;base64,${x.foto}">`
+          : EMOJI_MAP[x.categoria]||'🛍️';
+        return `<div class="cart-item">
+          <div class="ci-img">${imgHtml}</div>
+          <div class="ci-info"><h4>${x.nombre}</h4><p>Cantidad: ${x.qty}</p></div>
+          <div class="ci-price">${fmt(x.precio*x.qty)}</div>
+          <button class="rm-btn" onclick="removeCart(${x.id})">✕</button>
+        </div>`;
+      }).join('');
+      foot.style.display='block';
+    }
+  }
+
+  function toggleCart(){
+    document.getElementById('cartPanel').classList.toggle('open');
+    document.getElementById('cartOverlay').classList.toggle('open');
+  }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2500);
+  }
+
+  // ── Recargar productos cada 30 segundos (auto-actualización) ──
+  cargarProductos();
+  setInterval(cargarProductos, 30000);
+</script>
+</body>
+</html>
